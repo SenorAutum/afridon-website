@@ -7,10 +7,13 @@ It is a static site with no build step: plain HTML, CSS and JavaScript.
 ## Structure
 
 ```
-index.html              The whole site (sections, styles, scripts)
-assets/logo.png         Transparent Afridon logo
-assets/favicon.png      Browser tab icon
-assets/apple-touch-icon.png
+index.html              Home page (sections, styles, scripts)
+privacy.html            Privacy policy (Kenya Data Protection Act, 2019)
+terms.html              Terms of use
+404.html                Page-not-found page
+robots.txt, sitemap.xml Search engine files
+.well-known/security.txt Security contact
+assets/                 Logo, favicons, social preview image, self-hosted fonts
 ```
 
 ## Sections
@@ -35,4 +38,8 @@ python3 -m http.server 8000
 
 Most content lives in arrays near the bottom of `index.html` (`S` services, `D` industries, `P` process, `W` work, `M` engagement models, `Q` FAQ). Edit the text there, and the page renders it.
 
-The contact form opens the visitor's email app with the enquiry addressed to `afridon1.it@gmail.com`. To receive submissions directly instead, connect a form service such as Formspree or Web3Forms.
+Contact: info@afridon.co.ke · +254 747 140 050 (phone and WhatsApp).
+
+The site sets no cookies and loads nothing from third parties (fonts are self-hosted).
+
+The contact form opens the visitor's email app with the enquiry addressed to `info@afridon.co.ke`, or WhatsApp with the message filled in. To receive submissions directly instead, connect a form service such as Formspree or Web3Forms.
