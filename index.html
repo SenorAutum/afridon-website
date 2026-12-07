@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afridon IT Solutions</title>
-<meta name="description" content="Afridon IT Solutions is a Kenyan IT consulting firm: software development, data protection and ODPC compliance, cybersecurity, cloud, managed IT and digital transformation for African businesses.">
-<meta name="keywords" content="IT consulting Kenya, software development Nairobi, data protection Kenya, ODPC registration, DPIA, cybersecurity, cloud migration, managed IT, LMS, fintech software">
+<meta name="description" content="Afridon IT Solutions is a Kenyan IT consulting firm: software development, data protection consulting, cybersecurity, cloud, managed IT and digital transformation for African businesses.">
+<meta name="keywords" content="IT consulting Kenya, software development Nairobi, data protection consulting Kenya, Data Protection Act compliance, DPIA, cybersecurity, cloud migration, managed IT, LMS, fintech software">
 <meta name="theme-color" content="#07070a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Afridon IT Solutions — Technology that moves Africa forward">
@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts.css">
+<script src="assets/consent.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Afridon IT Solutions","url":"https://afridon.co.ke","logo":"https://afridon.co.ke/assets/logo.png","email":"info@afridon.co.ke","telephone":"+254747140050","areaServed":"Africa","address":{"@type":"PostalAddress","streetAddress":"Acacia West Arcade","addressLocality":"Kitengela","addressCountry":"KE"},"openingHours":"Mo-Fr 08:00-17:00","description":"IT consulting: software development, data protection, cybersecurity, cloud and managed IT."}
 </script>
@@ -147,7 +148,7 @@ h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:20px}p{margin:0}a{color:inherit
 .svc::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),#e3b23c1f,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .svc:hover{border-color:#5a4718;transform:translateY(-4px)}.svc:hover::after{opacity:1}
 .svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#2c210a,#17120a);border:1px solid #4a3a16;color:var(--gold2);margin-bottom:22px}
-.svc h3{margin-bottom:10px}.svc p{color:var(--mute);font-size:15.5px}
+.svc h3{margin-bottom:10px}.svc .more{display:inline-flex;gap:6px;margin-top:18px;color:var(--gold2);font-weight:600;text-decoration:none;min-height:44px;align-items:center;position:relative;z-index:1}.svc .more:hover{text-decoration:underline}.svc p{color:var(--mute);font-size:15.5px}
 .svc ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .svc li{font-size:13px;padding:5px 11px;border-radius:99px;background:#ffffff08;border:1px solid #ffffff12;color:#cfc7b6}
 .svc.cta2{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;gap:14px;background:linear-gradient(120deg,#2a1f08,#141317 70%);border-color:#5a4718}.svc.cta2 .btn{align-self:flex-start}
@@ -180,17 +181,18 @@ h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:20px}p{margin:0}a{color:inherit
   <div class="rv">
    <span class="kicker"><i></i>Data protection &amp; compliance</span>
    <h2 style="margin-top:16px">Compliant with Kenya's Data Protection Act — and able to prove it</h2>
-   <p class="lead">If you collect customer names, phone numbers, IDs or payment data, the Data Protection Act, 2019 applies to you. We take you from registration to a working privacy programme your team can actually run.</p>
+   <p class="lead">If you collect customer names, phone numbers, IDs or payment data, the Data Protection Act, 2019 applies to you. We help you understand your obligations and build a working privacy programme your team can actually run.</p>
    <div class="law">
-    <div><b>ODPC</b><span>Registration of data controllers and processors with the Office of the Data Protection Commissioner, renewed on time.</span></div>
+    <div><b>Rights</b><span>Customers can ask to see, correct or delete their data. We set up simple processes so your team answers on time.</span></div>
     <div><b>72 hrs</b><span>The window to notify the Data Commissioner of a qualifying personal data breach. We prepare the playbook before you need it.</span></div>
     <div><b>DPIA</b><span>Data protection impact assessments for high-risk processing such as credit scoring, CCTV, biometrics and health data.</span></div>
    </div>
+   <p style="margin-top:22px"><a class="btn ghost" href="services/data-protection.html">How our data protection consulting works</a></p>
    <p class="note">General information, not legal advice. We work alongside your advocates where legal opinions are needed.</p>
   </div>
   <ol class="steps rv">
    <li><b>Data mapping &amp; gap assessment</b><span>What personal data you hold, where it flows, who touches it, and how far you are from compliance.</span></li>
-   <li><b>ODPC registration</b><span>Classification, fees, filing and certificate — handled end to end.</span></li>
+   <li><b>Compliance roadmap</b><span>A prioritised plan that turns the gaps into clear actions, owners and timelines.</span></li>
    <li><b>Policies &amp; notices</b><span>Privacy notices, consent flows, retention schedules, data sharing and processor agreements.</span></li>
    <li><b>Security controls</b><span>Access control, encryption, backups and logging that match what your policies promise.</span></li>
    <li><b>Training &amp; DPO-as-a-service</b><span>Staff awareness sessions and an outsourced Data Protection Officer for ongoing requests, audits and breaches.</span></li>
@@ -320,8 +322,9 @@ textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focu
    <label>Service<select id="fs" name="service"></select></label>
    <label class="f">How can we help?<textarea id="fm" name="message" required placeholder="A short description of your project, timeline and any deadlines."></textarea></label>
    <label class="chk"><input type="checkbox" id="fk" required><span>I agree that Afridon may use these details to respond to my enquiry, as described in the <a href="privacy.html">privacy notice</a>.</span></label>
+   <input type="checkbox" id="hp" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
    <p id="fmsg" role="status"></p>
-   <div class="fbtns"><button class="btn gold" type="submit" data-via="email">Send by email <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn wa" type="submit" data-via="wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Send on WhatsApp</button></div>
+   <div class="fbtns"><button class="btn gold" type="submit" data-via="email">Send enquiry <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn wa" type="submit" data-via="wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Send on WhatsApp</button></div>
   </form>
  </div>
 </section>
@@ -343,8 +346,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
  <div class="wrap">
   <div class="fg">
    <div><a class="brand" href="#top"><img src="assets/logo.png" alt="Afridon logo"><span><b>Afridon</b><small>IT Solutions</small></span></a><p style="margin-top:16px;max-width:36ch">IT consulting, software and data protection for organisations growing across Africa.</p></div>
-   <div><h4>Services</h4><ul><li><a href="#services">Software development</a></li><li><a href="#data-protection">Data protection</a></li><li><a href="#services">Cybersecurity</a></li><li><a href="#services">Cloud &amp; infrastructure</a></li><li><a href="#services">Managed IT</a></li></ul></div>
-   <div><h4>Company</h4><ul><li><a href="#process">How we work</a></li><li><a href="#work">Selected work</a></li><li><a href="#engage">Engagement models</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+   <div><h4>Services</h4><ul><li><a href="services/software-development.html">Software development</a></li><li><a href="services/data-protection.html">Data protection consulting</a></li><li><a href="services/cybersecurity.html">Cybersecurity</a></li><li><a href="services/cloud-infrastructure.html">Cloud &amp; infrastructure</a></li><li><a href="services/managed-it.html">Managed IT</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="#process">How we work</a></li><li><a href="#work">Selected work</a></li><li><a href="#engage">Engagement models</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
    <div><h4>Get in touch</h4><ul><li><a href="mailto:info@afridon.co.ke">info@afridon.co.ke</a></li><li><a href="tel:+254747140050">+254 747 140 050</a></li><li><a href="https://wa.me/254747140050" target="_blank" rel="noopener">WhatsApp us</a></li><li>Acacia West Arcade, Kitengela, Kenya</li><li><a href="#contact">Book a consultation</a></li></ul></div>
   </div>
   <div class="fb"><span>© <span id="yr">2026</span> Afridon IT Solutions. All rights reserved.</span><span>Designed &amp; built by Afridon</span></div>
@@ -387,22 +390,22 @@ document.getElementById('facts').innerHTML=F.map(f=>`<div class="fact rv"><b>${f
 
 // services
 const S=[
- ['code','Custom software development','Web platforms, internal systems, APIs and integrations engineered for scale — from MVP to enterprise.',['Web apps','APIs','Integrations','Fintech & lending'],1],
- ['shield','Data protection & privacy','ODPC registration, DPIAs, policies and DPO-as-a-service under Kenya\'s Data Protection Act.',['ODPC','DPIA','DPO']],
- ['lock','Cybersecurity','Risk assessments, vulnerability scanning, hardening, awareness training and incident response.',['Audits','Hardening','Response']],
- ['cloud','Cloud & infrastructure','Migration, architecture and cost control on AWS, Azure and Google Cloud, plus networks and servers.',['Migration','DevOps','Backups']],
- ['compass','IT strategy & transformation','Technology roadmaps, vendor selection and digital transformation tied to business outcomes.',['Roadmaps','Advisory']],
- ['head','Managed IT & support','Helpdesk, device management, Microsoft 365 / Google Workspace administration and monitoring.',['Helpdesk','M365','SLAs']],
- ['chart','Data, analytics & AI','Dashboards, data pipelines, reporting automation and practical AI that saves your team hours.',['BI','Automation','AI']],
- ['phone','Web & mobile apps','Fast, accessible websites and Android/iOS apps built mobile-first for African connectivity.',['Websites','Mobile','USSD/SMS']],
- ['book','E-learning & LMS','Learning platforms, course portals and training systems for schools, NGOs and companies.',['LMS','Moodle','Content']],
+ ['code','Custom software development','Web platforms, internal systems, APIs and integrations engineered for scale — from MVP to enterprise.',['Web apps','APIs','Integrations','Fintech & lending'],1,'software-development'],
+ ['shield','Data protection consulting','Gap assessments, DPIAs, policies, training and DPO-as-a-service under Kenya\'s Data Protection Act.',['Assessments','DPIA','DPO'],0,'data-protection'],
+ ['lock','Cybersecurity','Risk assessments, vulnerability scanning, hardening, awareness training and incident response.',['Audits','Hardening','Response'],0,'cybersecurity'],
+ ['cloud','Cloud & infrastructure','Migration, architecture and cost control on AWS, Azure and Google Cloud, plus networks and servers.',['Migration','DevOps','Backups'],0,'cloud-infrastructure'],
+ ['compass','IT strategy & transformation','Technology roadmaps, vendor selection and digital transformation tied to business outcomes.',['Roadmaps','Advisory'],0,'it-strategy'],
+ ['head','Managed IT & support','Helpdesk, device management, Microsoft 365 / Google Workspace administration and monitoring.',['Helpdesk','M365','SLAs'],0,'managed-it'],
+ ['chart','Data, analytics & AI','Dashboards, data pipelines, reporting automation and practical AI that saves your team hours.',['BI','Automation','AI'],0,'data-analytics-ai'],
+ ['phone','Web & mobile apps','Fast, accessible websites and Android/iOS apps built mobile-first for African connectivity.',['Websites','Mobile','USSD/SMS'],0,'web-mobile-apps'],
+ ['book','E-learning & LMS','Learning platforms, course portals and training systems for schools, NGOs and companies.',['LMS','Moodle','Content'],0,'e-learning-lms'],
 ];
-document.getElementById('bento').innerHTML=S.map(s=>`<article class="svc rv${s[4]?' big':''}"><div class="ic">${ic(s[0],26)}</div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')+`<article class="svc cta2 rv"><h3 style="font-size:26px">Not sure where to start?</h3><p>Book a free IT health check. We review your systems, security and data protection position and give you a prioritised action list.</p><a class="btn gold" href="#contact">Book a free health check</a></article>`;
+document.getElementById('bento').innerHTML=S.map(s=>`<article class="svc rv${s[4]?' big':''}"><div class="ic">${ic(s[0],26)}</div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(t=>`<li>${t}</li>`).join('')}</ul><a class="more" href="services/${s[5]}.html">Learn more <span aria-hidden="true">→</span></a></article>`).join('')+`<article class="svc cta2 rv"><h3 style="font-size:26px">Not sure where to start?</h3><p>Book a free IT health check. We review your systems, security and data protection position and give you a prioritised action list.</p><a class="btn gold" href="#contact">Book a free health check</a></article>`;
 document.querySelectorAll('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
 // industries
 const D=[
- ['Fintech & digital credit','Lenders, SACCOs, NDTCPs',['Loan origination & lending platforms','M-Pesa and bank integrations','ODPC & CBK-ready data handling','Fraud and access controls']],
+ ['Fintech & digital credit','Lenders, SACCOs, NDTCPs',['Loan origination & lending platforms','M-Pesa and bank integrations','Data protection-ready data handling','Fraud and access controls']],
  ['Education','Schools, universities, trainers',['Learning management systems','Student and fees portals','Exam and content platforms','Campus networks & devices']],
  ['Hospitality & tourism','Lodges, tour operators, hotels',['Booking-ready websites','Guest data protection','Wi-Fi and network setup','Point-of-sale support']],
  ['Healthcare','Clinics, labs, pharmacies',['Patient record security','Health-data DPIAs','Backups & continuity','Staff privacy training']],
@@ -421,7 +424,7 @@ const P=[['search','Discover','Free consultation, audit of your current setup an
 document.getElementById('proc').innerHTML=P.map(p=>`<div class="ps"><div class="dot">${ic(p[0],26)}</div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
 
 // work
-const W=[['book','Education','Learning management system','An MVP learning platform with course authoring, learner progress tracking and admin reporting.','LMS · Web · Cloud hosting'],['card','Fintech','Multi-tenant digital lending platform','Loan origination, repayments via mobile money, role-based access and audit trails for credit providers.','Next.js · APIs · M-Pesa'],['shield','Financial services','Data protection compliance programme','ODPC registration, data mapping, policies and a breach-response plan for a credit provider.','ODPC · DPIA · Policies']];
+const W=[['book','Education','Learning management system','An MVP learning platform with course authoring, learner progress tracking and admin reporting.','LMS · Web · Cloud hosting'],['card','Fintech','Multi-tenant digital lending platform','Loan origination, repayments via mobile money, role-based access and audit trails for credit providers.','Next.js · APIs · M-Pesa'],['shield','Financial services','Data protection advisory','Data protection consulting for a credit provider: data mapping, obligations review and compliance documentation.','Data mapping · Policies · Advisory']];
 document.getElementById('workg').innerHTML=W.map(w=>`<article class="wk"><div class="art"><em>${w[1]}</em>${ic(w[0],64)}</div><div class="bd"><h3>${w[2]}</h3><p>${w[3]}</p><span class="tags">${w[4]}</span></div></article>`).join('');
 
 // models + why
@@ -433,7 +436,7 @@ document.getElementById('why').innerHTML=Y.map(y=>`<div>${ic('check',22)}<div><h
 // faq
 const Q=[
  ['What size of organisation do you work with?','Startups, SMEs, NGOs and established companies. Engagements range from a single website or compliance filing to running an organisation\'s full IT.'],
- ['Do we need to register with the ODPC?','Most organisations that process personal data in Kenya must register as data controllers or processors, with some exemptions based on size and sector. We assess your situation and handle the filing.'],
+ ['Does the Data Protection Act apply to my business?','If you collect or use personal data about people in Kenya, such as customers, staff or members, the Act almost certainly applies. We assess your situation and handle the filing.'],
  ['How much does a project cost?','It depends on scope. After the free consultation we send a written proposal with a fixed price or phased budget — no surprises.'],
  ['How long does it take to build a website or system?','A business website typically takes two to four weeks. Custom platforms are delivered in phases, with a working first version usually within six to twelve weeks.'],
  ['Do you support systems after launch?','Yes. Every project includes a handover and warranty period, and you can continue on a managed support retainer.'],
@@ -443,6 +446,7 @@ document.getElementById('faql').innerHTML=Q.map(q=>`<details><summary>${q[0]}</s
 
 // form
 document.getElementById('fs').innerHTML=['General enquiry',...S.map(s=>s[1])].map(o=>`<option>${o}</option>`).join('');
+const FORM_KEY=''; // Web3Forms access key: messages then go straight to info@afridon.co.ke
 const form=document.getElementById('form'),msg=document.getElementById('fmsg');
 form.addEventListener('submit',e=>{e.preventDefault();
  const via=(e.submitter&&e.submitter.dataset.via)||'email';
@@ -452,6 +456,8 @@ form.addEventListener('submit',e=>{e.preventDefault();
  if(bad.length){msg.textContent='Please add '+bad.join(', ')+'.';return}
  const body=`Name: ${v('fn')}\nEmail: ${v('fe')}\nCompany: ${v('fc')}\nService: ${v('fs')}\n\n${v('fm')}`;
  if(via==='wa'){window.open('https://wa.me/254747140050?text='+encodeURIComponent('Hello Afridon,\n\n'+body),'_blank','noopener');msg.textContent='WhatsApp should open with your message ready. Press send there. If it doesn\'t open, message us on +254 747 140 050.';return}
+ if(FORM_KEY){const fd=new FormData();fd.append('access_key',FORM_KEY);fd.append('subject','Website enquiry: '+v('fs'));fd.append('from_name','Afridon website');fd.append('name',v('fn'));fd.append('email',v('fe'));fd.append('company',v('fc'));fd.append('service',v('fs'));fd.append('message',v('fm'));fd.append('botcheck',document.getElementById('hp').value);
+  msg.textContent='Sending…';fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(r=>r.json()).then(j=>{if(j.success){msg.textContent='Thank you — your enquiry has reached us. We usually reply within one working day.';form.reset();window.afridonTrack&&afridonTrack('generate_lead',{method:'form'})}else throw 0}).catch(()=>{msg.textContent='Sorry, that didn\'t go through. Please email info@afridon.co.ke or WhatsApp +254 747 140 050.'});return}
  location.href='mailto:info@afridon.co.ke?subject='+encodeURIComponent('Website enquiry: '+v('fs'))+'&body='+encodeURIComponent(body);
  msg.textContent='Your email app should open with the enquiry ready to send. If it doesn\'t, email us directly at info@afridon.co.ke.';
 });
