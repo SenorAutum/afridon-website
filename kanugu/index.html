@@ -208,7 +208,7 @@ const CONFIG = {
   BASE_URL: 'https://afridon.co.ke/kanugu/',
   WHATSAPP: '',            // bar's WhatsApp number for order messages, e.g. '254712345678'
   SUPABASE_URL: 'https://hquynajzyyicwgenerzz.supabase.co',
-  SUPABASE_ANON_KEY: ''    // the PUBLISHABLE key (sb_publishable_...). NEVER the secret key.
+  SUPABASE_ANON_KEY: 'sb_publishable_Z4ZkBWQ_U7rTkjOKy249fw__D5xMlWD'    // the PUBLISHABLE key (sb_publishable_...). NEVER the secret key.
 };
 </script>
 <script src="lib/qrcode.js"></script>
@@ -270,7 +270,7 @@ function route(){
 /* ---------------- customer ---------------- */
 const Customer=(()=>{
   let items=[],cart={},cat='All',loaded=false;
-  async function load(){items=(await api.items()).filter(i=>i.active);render();}
+  async function load(){try{items=(await api.items()).filter(i=>i.active)}catch(e){items=[]}render();}
   function show(h){
     const nm=store.get('kb-name','');$('tableChip').textContent=nm?'Hi, '+nm:'';$('tableChip').classList.toggle('hide',!nm);
     if(!loaded){loaded=true;load();setInterval(load,30000);api.onChange(load)}
