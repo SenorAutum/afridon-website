@@ -140,6 +140,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 
 <!-- ================= STOCK ================= -->
 <style>
+.bulk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}.bulk summary{cursor:pointer;font-weight:600;color:var(--amber2);min-height:28px}.bulk code{background:#16120f;padding:1px 6px;border-radius:6px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
 .tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:13.5px;padding:8px}.tbl td{padding:8px;border-top:1px solid #ffffff10;vertical-align:middle}
 .tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -163,6 +164,11 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
   <label>In stock<input id="fQty" type="number" min="0" step="1" required inputmode="numeric"></label>
   <div class="full"><span class="err" id="fErr" style="margin-right:auto"></span><button type="button" class="btn sm hide" id="fCancel">Cancel edit</button><button class="btn pri sm" id="fSave">Add item</button></div>
  </form>
+ <details class="bulk" id="bulk"><summary>Add many items at once (paste a list)</summary>
+  <p class="mute small" style="margin:10px 0">One item per line: <b>name, category, size, price, quantity</b>. Example:<br><code>Tusker Lager, Beers, 500ml, 300, 48</code><br><code>Coca-Cola, Soft drinks, 500ml, 100, 24</code><br>If an item with the same name and size already exists, its price and quantity are updated instead of adding a duplicate. You can copy rows straight from Excel too.</p>
+  <textarea id="bulkText" rows="8" placeholder="Tusker Lager, Beers, 500ml, 300, 48"></textarea>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn pri sm" id="bulkGo">Check and add</button><span class="small" id="bulkMsg"></span></div>
+ </details>
  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Item</th><th>Category</th><th class="n">Price</th><th class="n">In stock</th><th class="n">Shown</th><th></th></tr></thead><tbody id="stockRows"></tbody></table></div>
 </div></section>
 
@@ -438,6 +444,23 @@ const Staff=(()=>{
   });
   $('stockRows').addEventListener('change',async e=>{const c=e.target.closest('input[data-act]');if(c){await api.saveItem({id:c.dataset.act,active:c.checked});stock()}});
   const resetForm=()=>{editing=null;$('itemForm').reset();$('fSave').textContent='Add item';$('fCancel').classList.add('hide');$('fErr').textContent=''};
+  $('bulkGo').onclick=async()=>{
+    const msg=$('bulkMsg'),rows=$('bulkText').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    const bad=[],ok=[];
+    rows.forEach((l,i)=>{const c=l.split(/\t|,|;/).map(x=>x.trim());
+      const [name,category,size,price,qty]=c;const pr=parseInt(String(price||'').replace(/[^0-9]/g,''),10),q=parseInt(String(qty||'').replace(/[^0-9]/g,''),10);
+      if(!name||!category||!(pr>=0)||!(q>=0))bad.push(i+1);else ok.push({name,category,size:size||'',price:pr,qty:q})});
+    if(bad.length){msg.className='small err';msg.textContent='Check line'+(bad.length>1?'s ':' ')+bad.slice(0,8).join(', ')+': each needs name, category, size, price, quantity.';return}
+    if(!ok.length){msg.textContent='Paste at least one line.';return}
+    const b=$('bulkGo');b.disabled=true;msg.className='small mute';let added=0,updated=0;
+    try{const cur=await api.items();
+      for(const it of ok){const ex=cur.find(x=>x.name.toLowerCase()===it.name.toLowerCase()&&(x.size||'').toLowerCase()===it.size.toLowerCase());
+        msg.textContent=`Saving ${added+updated+1} of ${ok.length}…`;
+        if(ex){await api.saveItem({id:ex.id,category:it.category,price:it.price,qty:it.qty,active:true});updated++}else{await api.saveItem({...it,active:true,sort:cur.length+added});added++}}
+      msg.className='small';msg.style.color='var(--green)';msg.textContent=`Done: ${added} added, ${updated} updated.`;$('bulkText').value='';stock();
+    }catch(e){msg.className='small err';msg.textContent=`Stopped after ${added+updated}: ${e.message}`}
+    b.disabled=false;
+  };
   $('fCancel').onclick=resetForm;
   $('itemForm').addEventListener('submit',async e=>{e.preventDefault();
     const it={name:$('fName').value.trim(),category:$('fCat').value.trim(),size:$('fSize').value.trim(),price:parseInt($('fPrice').value,10),qty:parseInt($('fQty').value,10)};
