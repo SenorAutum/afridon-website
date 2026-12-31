@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanugu Bar</title>
+<meta name="description" content="Order from your table at Kanugu Bar. Scan, choose, pay with M-Pesa.">
+<meta name="theme-color" content="#120f0c">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quick, like a good waiter — short words, big buttons, one thing per screen.
+   IDEA: a bar tab: the menu is a list on the counter, the order is a slip you hand over with the M-Pesa code.
+   PICTURE: the menu itself, with a sticky amber tab bar that totals as you tap.
+   COLOUR and TYPE: night bar — near-black wood #120f0c, amber lager #f2a93b, foam #f7efe1, M-Pesa green #3fb56b for paid. Archivo headings, Inter body.
+   LAYOUT: one phone-width column for customers; the staff screen widens into columns on a tablet or laptop. */
+:root{color-scheme:dark;--bg:#120f0c;--bg2:#1b1713;--card:#221d18;--line:#3a3128;--ink:#f7efe1;--mute:#b9ab95;--amber:#f2a93b;--amber2:#ffc766;--green:#3fb56b;--red:#e0574a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--amber);border-color:var(--amber);color:#1d1406}.btn.ok{background:var(--green);border-color:var(--green);color:#06140b}.btn.bad{border-color:#6b2c25;color:#ffb3aa}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:11px}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#16120f;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px #f2a93b33}
+:focus-visible{outline:2px solid var(--amber2);outline-offset:2px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.mute{color:var(--mute)}.small{font-size:13px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+.demo{background:#3a2a0e;color:var(--amber2);font-size:13px;text-align:center;padding:8px 12px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo hide">Demo mode: orders and stock are saved only on this device. Sample menu, replace with your own stock.</div>
+
+<!-- ================= CUSTOMER ================= -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(#120f0cf2,#120f0ce6);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0f}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{flex:none}
+.logo b{font:800 21px Archivo,sans-serif;letter-spacing:-.01em}.logo small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.chip{padding:7px 12px;border-radius:99px;background:#2c241b;border:1px solid #4a3c2c;color:var(--amber2);font-size:14px;font-weight:600;white-space:nowrap}
+.hero{padding:22px 0 8px}.hero h1{font-size:28px}.hero p{margin-top:6px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;font-weight:600;font-size:14px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{margin-top:18px}.sec h2{font-size:18px;color:var(--amber2);margin-bottom:8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff0d}
+.item h3{font-size:17px;font-weight:700}.item .meta{font-size:14px;color:var(--mute)}
+.item .left{font-size:12.5px;color:var(--amber2);font-weight:600}.item.out{opacity:.5}
+.step{display:flex;align-items:center;gap:4px;background:#1a1612;border:1px solid var(--line);border-radius:14px;padding:3px}
+.step button{width:42px;height:42px;border-radius:11px;border:0;background:#2c241b;font-size:22px;font-weight:600;cursor:pointer}
+.step button.add{background:var(--amber);color:#1d1406}
+.step span{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.addbtn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--amber);background:none;color:var(--amber2);font-weight:700;cursor:pointer}
+.tab{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#120f0c 30%)}
+.tab button{width:100%;max-width:528px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 20px;border-radius:18px;border:0;background:var(--amber);color:#1d1406;font:700 17px Archivo,sans-serif;cursor:pointer;box-shadow:0 10px 30px #0009}
+.tab em{font-style:normal;background:#1d140622;padding:4px 10px;border-radius:99px;font-size:14px}
+.sheet{position:fixed;inset:0;z-index:40;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--bg2);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet h2{font-size:22px;margin-bottom:12px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #ffffff1a}
+.total{display:flex;justify-content:space-between;font:800 20px Archivo,sans-serif;padding:14px 0}
+.till{background:#0f2417;border:1px solid #2b6b45;border-radius:18px;padding:18px;margin:6px 0 16px}
+.till ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}.till b{color:#a8f0c4}
+.tillno{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;background:#0a1a10;border-radius:12px;padding:10px 14px}
+.tillno strong{font:800 28px Archivo,sans-serif;letter-spacing:.06em;color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14.5px;margin:14px 0}.chk input{width:22px;min-height:22px;margin-top:1px;accent-color:var(--amber)}
+.err{color:#ffb3aa;font-size:14.5px;margin:8px 0}
+.status{text-align:center;padding:30px 0}
+.ring{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;border:3px solid var(--line)}
+.ring.wait{border-color:var(--amber);border-top-color:transparent;animation:spin 1.2s linear infinite}.ring.ok{border-color:var(--green);color:var(--green)}.ring.bad{border-color:var(--red);color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slip{margin:22px 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.foot{text-align:center;color:#7d705f;font-size:12.5px;padding:30px 0 120px}.foot a{color:inherit}
+</style>
+<section id="vCustomer" class="hide">
+ <header class="top"><div class="wrap">
+  <div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="5" width="18" height="27" rx="4" fill="#f2a93b"/><rect x="6" y="5" width="18" height="7" rx="3.5" fill="#f7efe1"/><path d="M24 12h3a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-3" fill="none" stroke="#f2a93b" stroke-width="3"/><path d="M11 16v11M15 16v11M19 16v11" stroke="#c47f1a" stroke-width="1.6" stroke-linecap="round"/></svg>
+   <div><b id="barName">Kanugu Bar</b><small>Order from your seat</small></div></div>
+  <span class="chip hide" id="tableChip"></span>
+ </div></header>
+ <main class="wrap" id="custMain">
+  <div class="hero"><h1>What are you having?</h1><p class="mute">Tap + to add, pay with M-Pesa, and we'll bring it to you by name.</p></div>
+  <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+  <div id="menu"></div>
+  <p class="foot">Kanugu Bar · We serve alcohol only to customers aged 18 and over.<br>Ordering system by <a href="https://afridon.co.ke" target="_blank" rel="noopener">Afridon</a></p>
+ </main>
+ <div class="tab hide" id="tab"><button id="openCart"><span id="tabCount">0 items</span><em id="tabTotal">KES 0</em><span>View order →</span></button></div>
+ <div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div id="sheetBody"></div></div>
+</section>
+
+<!-- ================= STAFF ================= -->
+<style>
+.shell{max-width:1240px;margin:0 auto;padding:0 18px 60px}
+.snav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #ffffff12;margin-bottom:18px}
+.snav .logo{margin-right:auto}
+.snav a{padding:10px 14px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.snav a[aria-current=page]{background:#2c241b;color:var(--amber2)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi b{display:block;font:800 26px Archivo,sans-serif}.kpi span{color:var(--mute);font-size:13.5px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col h2{font-size:16px;display:flex;justify-content:space-between;margin-bottom:10px;color:var(--mute)}
+.col h2 i{font-style:normal;background:#2c241b;color:var(--amber2);border-radius:99px;padding:0 10px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.ord.new{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.ord .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ord .hd b{font:800 19px Archivo,sans-serif}
+.ord ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:3px;font-size:15px}
+.code{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f2417;border:1px solid #2b6b45;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
+.code strong{font:700 16px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#a8f0c4}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{flex:1}
+.empty{color:#7d705f;font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.shiftbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px;border-radius:14px;background:#2a1f0e;border:1px solid #5a4316}
+.shiftbar p{margin:0;flex:1;min-width:200px;font-size:14.5px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="vStaff" class="hide"><div class="shell">
+ <nav class="snav" id="snav"></nav>
+ <div id="login" class="hide" style="max-width:380px;margin:40px auto;display:grid;gap:12px">
+  <h1 style="font-size:26px">Staff sign-in</h1>
+  <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
+  <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
+  <p class="err" id="lErr"></p><button class="btn pri" id="lGo">Sign in</button>
+ </div>
+ <div id="staffBody">
+  <div class="shiftbar" id="shiftbar"><p><b>Start your shift</b> to switch on the order sound. Keep this screen open behind the bar.</p><button class="btn pri sm" id="startShift">Start shift</button></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="cols">
+   <div class="col"><h2>1 · Check payment <i id="nA">0</i></h2><div id="colA"></div></div>
+   <div class="col"><h2>2 · Paid, prepare <i id="nB">0</i></h2><div id="colB"></div></div>
+   <div class="col"><h2>3 · Served today <i id="nC">0</i></h2><div id="colC"></div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ================= STOCK ================= -->
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:13.5px;padding:8px}.tbl td{padding:8px;border-top:1px solid #ffffff10;vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.qty{display:flex;gap:6px;align-items:center;justify-content:flex-end}.qty b{min-width:34px;text-align:right}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#2c241b;cursor:pointer;font-weight:700}
+.low{color:var(--amber2)}.zero{color:#ffb3aa}
+.form{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr;gap:10px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.form .full{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:760px){.form{grid-template-columns:1fr 1fr}.form label:first-child{grid-column:1/-1}
+ .tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid #ffffff10}.tbl td{border:0;padding:2px 0}.tbl td.n{text-align:left}}
+</style>
+<section id="vStock" class="hide"><div class="shell">
+ <nav class="snav" id="snav2"></nav>
+ <h1 style="font-size:26px;margin-bottom:6px">Stock &amp; menu</h1>
+ <p class="mute" style="margin:0 0 16px">Add what you have. Stock goes down automatically when you confirm a payment. Items at zero show as sold out.</p>
+ <form class="form" id="itemForm" autocomplete="off">
+  <label>Item name<input id="fName" required placeholder="e.g. Tusker Lager"></label>
+  <label>Category<input id="fCat" list="catList" required placeholder="e.g. Beers"><datalist id="catList"></datalist></label>
+  <label>Size<input id="fSize" placeholder="500ml"></label>
+  <label>Price (KES)<input id="fPrice" type="number" min="0" step="10" required inputmode="numeric"></label>
+  <label>In stock<input id="fQty" type="number" min="0" step="1" required inputmode="numeric"></label>
+  <div class="full"><span class="err" id="fErr" style="margin-right:auto"></span><button type="button" class="btn sm hide" id="fCancel">Cancel edit</button><button class="btn pri sm" id="fSave">Add item</button></div>
+ </form>
+ <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Item</th><th>Category</th><th class="n">Price</th><th class="n">In stock</th><th class="n">Shown</th><th></th></tr></thead><tbody id="stockRows"></tbody></table></div>
+</div></section>
+
+<!-- ================= QR CODES ================= -->
+<style>
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.qr{background:#fff;color:#111;border-radius:18px;padding:18px;text-align:center;break-inside:avoid}
+.qr h3{font:800 20px Archivo,sans-serif;margin-bottom:2px}.qr p{margin:0 0 10px;font-size:13px;color:#555}
+.qr .box{display:grid;place-items:center;margin:6px auto 10px}.qr .box svg{width:170px;height:170px;display:block}
+.qr .t{display:inline-block;background:#111;color:#ffc766;font:800 18px Archivo,sans-serif;padding:6px 16px;border-radius:99px}
+.qr.big{max-width:360px}.qr.big .box svg{width:260px;height:260px}
+.qr small{display:block;margin-top:8px;font-size:11px;color:#777}
+</style>
+<section id="vQr" class="hide"><div class="shell">
+ <nav class="snav" id="snav3"></nav>
+ <h1 style="font-size:26px;margin-bottom:6px">QR codes</h1>
+ <p class="mute" style="margin:0 0 16px">One code for the whole bar. Print it and put copies on tables, the counter and the entrance. Customers order with their name.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:18px">
+  <label style="flex:1;min-width:240px">Website address<input id="qBase"></label>
+  <button class="btn pri" id="qPrint">Print QR codes</button>
+ </div>
+ <div class="qrs" id="qrs"></div>
+</div></section>
+
+<!-- printable areas -->
+<div id="ticket" class="hide"></div>
+<style>
+#ticket{font:13px/1.35 ui-monospace,Menlo,monospace;color:#000;background:#fff}
+@media print{
+ body{background:#fff}
+ body.p-ticket>*:not(#ticket){display:none!important}body.p-ticket #ticket{display:block!important;width:var(--tw,72mm);padding:2mm}
+ body.p-qr>*:not(#vQr){display:none!important}body.p-qr #vQr{display:block!important}body.p-qr .snav,body.p-qr #vQr .shell>:not(.qrs){display:none!important}
+ body.p-qr .qrs{grid-template-columns:repeat(3,1fr)}body.p-qr .qr{border:1px solid #ccc}
+ @page{margin:6mm}
+}
+</style>
+
+<script>
+/* ============ SETTINGS: change these ============ */
+const CONFIG = {
+  BAR: 'Kanugu Bar',
+  TILL: '1109033',
+  BASE_URL: 'https://afridon.co.ke/kanugu/',
+  WHATSAPP: '',            // bar's WhatsApp number for order messages, e.g. '254712345678'
+  SUPABASE_URL: '',        // from Supabase: Project Settings -> API
+  SUPABASE_ANON_KEY: ''    // the "anon public" key (safe to put here)
+};
+</script>
+<script src="lib/qrcode.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kes=n=>'KES '+Number(n||0).toLocaleString('en-KE');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const uid=()=>([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const todayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const time=t=>new Date(t).toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'});
+const DEMO=!CONFIG.SUPABASE_URL;
+$('barName').textContent=CONFIG.BAR;
+
+/* ---------------- data layer ---------------- */
+let api;
+if(DEMO){
+  const SEED=[['Tusker Lager','Beers','500ml',300,48],['Tusker Lite','Beers','500ml',300,24],['White Cap Lager','Beers','500ml',300,24],['Guinness','Beers','500ml',320,18],['Balozi','Beers','500ml',280,3],
+   ['Smirnoff Ice','Ciders & RTDs','330ml',300,12],['Kenya Cane','Spirits','250ml',600,10],["Gilbey's Gin",'Spirits','250ml',650,8],['Jameson','Spirits','Tot',250,40],
+   ['Four Cousins Red','Wines','750ml',1500,4],['Coca-Cola','Soft drinks','500ml',100,30],['Water','Soft drinks','500ml',80,30],['Red Bull','Soft drinks','250ml',300,0],
+   ['Nyama choma','Food','½ kg',800,15],['Chips','Food','Plate',250,20]];
+  if(!store.get('kb-items')) store.set('kb-items',SEED.map((s,i)=>({id:uid(),name:s[0],category:s[1],size:s[2],price:s[3],qty:s[4],active:true,sort:i})));
+  if(!store.get('kb-orders')) store.set('kb-orders',[]);
+  const bc='BroadcastChannel' in window?new BroadcastChannel('kanugu'):null; const subs=[];
+  const ping=()=>{bc&&bc.postMessage(1);subs.forEach(f=>f())};
+  bc&&(bc.onmessage=()=>subs.forEach(f=>f()));addEventListener('storage',e=>{if(e.key&&e.key.startsWith('kb-'))subs.forEach(f=>f())});
+  const fail=m=>Promise.reject(new Error(m));
+  api={
+    async items(){return store.get('kb-items',[]).sort((a,b)=>a.sort-b.sort)},
+    async saveItem(it){const a=store.get('kb-items',[]);if(it.id){const i=a.findIndex(x=>x.id===it.id);a[i]={...a[i],...it}}else a.push({...it,id:uid(),active:true,sort:a.length});store.set('kb-items',a);ping()},
+    async deleteItem(id){store.set('kb-items',store.get('kb-items',[]).filter(x=>x.id!==id));ping()},
+    async placeOrder(table,name,lines,code){
+      code=code.trim().toUpperCase();if(!/^[A-Z0-9]{10}$/.test(code))return fail("That M-Pesa code doesn't look right. It has 10 letters and numbers.");
+      const os=store.get('kb-orders',[]);if(os.some(o=>o.mpesa_code===code&&o.status!=='rejected'))return fail('This M-Pesa code has already been used for another order.');
+      const its=store.get('kb-items',[]);let total=0;const out=[];
+      for(const l of lines){const it=its.find(x=>x.id===l.id&&x.active);if(!it)return fail('One of the items is no longer available.');if(it.qty<l.qty)return fail(`${it.name} has only ${it.qty} left.`);total+=it.price*l.qty;out.push({id:it.id,name:it.name,size:it.size,price:it.price,qty:l.qty})}
+      const o={id:uid(),token:uid(),number:os.length+1,table_label:table,customer_name:name,lines:out,total,mpesa_code:code,status:'awaiting_payment',created_at:new Date().toISOString()};
+      os.push(o);store.set('kb-orders',os);ping();return{order_id:o.id,order_token:o.token,order_total:total,order_number:o.number}},
+    async orderStatus(id,token){const o=store.get('kb-orders',[]).find(x=>x.id===id&&x.token===token);return o?o.status:null},
+    async orders(){return store.get('kb-orders',[]).filter(o=>new Date(o.created_at).getTime()>=todayStart())},
+    async confirmPayment(id){const os=store.get('kb-orders',[]),o=os.find(x=>x.id===id);if(!o||o.status!=='awaiting_payment')return fail('Order is not waiting for payment.');
+      const its=store.get('kb-items',[]);o.lines.forEach(l=>{const it=its.find(x=>x.id===l.id);if(it)it.qty=Math.max(0,it.qty-l.qty)});o.status='paid';store.set('kb-items',its);store.set('kb-orders',os);ping()},
+    async setStatus(id,s){const os=store.get('kb-orders',[]),o=os.find(x=>x.id===id);if(o){o.status=s;store.set('kb-orders',os);ping()}},
+    onChange(f){subs.push(f)}, async session(){return true}, async signIn(){}, async signOut(){}
+  };
+}
+
+/* ---------------- routing ---------------- */
+const views={vCustomer:$('vCustomer'),vStaff:$('vStaff'),vStock:$('vStock'),vQr:$('vQr')};
+function route(){
+  const h=location.hash.slice(1);
+  const v=h==='staff'?'vStaff':h==='stock'?'vStock':h==='qr'?'vQr':'vCustomer';
+  for(const k in views)views[k].classList.toggle('hide',k!==v);
+  $('demoBar').classList.toggle('hide',!DEMO);
+  if(v==='vCustomer')Customer.show(h);else Staff.show(v);
+}
+
+/* ---------------- customer ---------------- */
+const Customer=(()=>{
+  let items=[],cart={},cat='All',loaded=false;
+  async function load(){items=(await api.items()).filter(i=>i.active);render();}
+  function show(h){
+    const nm=store.get('kb-name','');$('tableChip').textContent=nm?'Hi, '+nm:'';$('tableChip').classList.toggle('hide',!nm);
+    if(!loaded){loaded=true;load();setInterval(load,30000);api.onChange(load)}
+    const cur=store.get('kb-current',null);if(cur)openStatus(cur);
+  }
+  function render(){
+    const cats=['All',...new Set(items.map(i=>i.category))];if(!cats.includes(cat))cat='All';
+    $('cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    const groups={};items.filter(i=>cat==='All'||i.category===cat).forEach(i=>(groups[i.category]=groups[i.category]||[]).push(i));
+    $('menu').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([g,list])=>`<div class="sec"><h2>${esc(g)}</h2>${list.map(row).join('')}</div>`).join(''):'<p class="empty" style="margin-top:20px">The menu is being updated. Please ask a waiter.</p>';
+    tab();
+  }
+  function row(i){
+    const n=cart[i.id]||0,out=i.qty<=0;
+    const left=out?'Sold out':i.qty<=5?`Only ${i.qty} left`:'';
+    const ctl=out?'':n?`<div class="step"><button data-d="-1" data-id="${i.id}" aria-label="Remove one ${esc(i.name)}">−</button><span>${n}</span><button class="add" data-d="1" data-id="${i.id}" aria-label="Add one ${esc(i.name)}">+</button></div>`:`<button class="addbtn" data-d="1" data-id="${i.id}" aria-label="Add ${esc(i.name)}">+ Add</button>`;
+    return `<div class="item${out?' out':''}"><div><h3>${esc(i.name)}</h3><div class="meta">${esc(i.size)}${i.size?' · ':''}<span class="price">${kes(i.price)}</span></div>${left?`<div class="left">${left}</div>`:''}</div>${ctl}</div>`;
+  }
+  function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+  function sum(){return items.reduce((s,i)=>s+(cart[i.id]||0)*i.price,0)}
+  function tab(){const c=count();$('tab').classList.toggle('hide',!c);$('tabCount').textContent=c+(c===1?' item':' items');$('tabTotal').textContent=kes(sum())}
+  function change(id,d){const it=items.find(i=>i.id===id);if(!it)return;const n=Math.max(0,Math.min(it.qty,(cart[id]||0)+d));if(n)cart[id]=n;else delete cart[id];render();if(!$('sheet').classList.contains('hide'))openCart()}
+  $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+  $('menu').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)change(b.dataset.id,+b.dataset.d)});
+  $('openCart').addEventListener('click',openCart);
+  const sheet=(html)=>{$('sheetBody').innerHTML=html;$('sheet').classList.remove('hide');document.body.style.overflow='hidden'};
+  const close=()=>{$('sheet').classList.add('hide');document.body.style.overflow=''};
+  $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!store.get('kb-current',null))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').classList.contains('hide')&&!store.get('kb-current',null))close()});
+
+  function openCart(){
+    const lines=items.filter(i=>cart[i.id]);if(!lines.length){close();return}
+    const t=sum();
+    sheet(`<h2 id="sheetTitle">Your order</h2>
+     ${lines.map(i=>`<div class="line"><span>${cart[i.id]} × ${esc(i.name)} <span class="mute small">${esc(i.size)}</span></span><span style="display:flex;gap:10px;align-items:center"><span class="price">${kes(i.price*cart[i.id])}</span><span class="step"><button data-d="-1" data-id="${i.id}" aria-label="Remove one">−</button><button class="add" data-d="1" data-id="${i.id}" aria-label="Add one">+</button></span></span></div>`).join('')}
+     <div class="total"><span>Total</span><span class="price">${kes(t)}</span></div>
+     <label>Your name<input id="cName" maxlength="40" autocomplete="given-name" placeholder="So we know who to bring it to" value="${esc(store.get('kb-name',''))}"></label>
+     <label style="margin-top:12px">Where are you sitting? (optional)<input id="cSpot" maxlength="30" placeholder="e.g. by the window, outside" value="${esc(store.get('kb-spot',''))}"></label>
+     <div style="height:12px"></div>
+     <div class="till"><h3 style="font-size:17px">Pay first with M-Pesa</h3>
+      <ol><li>Open <b>M-PESA</b> → <b>Lipa na M-PESA</b> → <b>Buy Goods and Services</b></li><li>Till number: <b>${esc(CONFIG.TILL)}</b></li><li>Amount: <b>${kes(t)}</b></li><li>Enter your PIN and send. You'll get a confirmation SMS.</li></ol>
+      <div class="tillno"><span class="small mute">Till</span><strong>${esc(CONFIG.TILL)}</strong><button class="btn sm" id="copyTill" type="button">Copy</button></div></div>
+     <label>M-Pesa code from the SMS<input id="cCode" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="e.g. SLK4H7XQ2P" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600"></label>
+     <label class="chk"><input type="checkbox" id="c18"><span>I am 18 or older. Alcohol is not sold to anyone under 18.</span></label>
+     <p class="err" id="cErr" role="alert"></p>
+     <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="btn" id="cBack" type="button">Keep browsing</button><button class="btn pri" id="cSend" type="button">Send order</button></div>`);
+    $('sheetBody').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>change(b.dataset.id,+b.dataset.d));
+    $('cBack').onclick=close;
+    $('copyTill').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.TILL);$('copyTill').textContent='Copied'}catch(e){$('copyTill').textContent='Till '+CONFIG.TILL}};
+    $('cSend').onclick=send;
+  }
+  async function send(){
+    const err=$('cErr');err.textContent='';
+    const name=$('cName').value.trim(),spot=$('cSpot').value.trim(),code=$('cCode').value.trim().toUpperCase();
+    if(name.length<2){err.textContent='Please enter your name so we know who to bring it to.';return}
+    const tbl=name;
+    if(!/^[A-Z0-9]{10}$/.test(code)){err.textContent='Enter the 10-character M-Pesa code from your SMS, e.g. SLK4H7XQ2P.';return}
+    if(!$('c18').checked){err.textContent='Please confirm you are 18 or older.';return}
+    const b=$('cSend');b.disabled=true;b.textContent='Sending…';
+    try{
+      const r=await api.placeOrder(tbl,spot,Object.entries(cart).map(([id,qty])=>({id,qty})),code);
+      store.set('kb-name',name);store.set('kb-spot',spot);$('tableChip').textContent='Hi, '+name;$('tableChip').classList.remove('hide');
+      const cur={id:r.order_id,token:r.order_token,total:r.order_total,number:r.order_number,table:tbl,code,lines:items.filter(i=>cart[i.id]).map(i=>({name:i.name,qty:cart[i.id]})),at:Date.now()};
+      store.set('kb-current',cur);cart={};render();openStatus(cur);
+    }catch(e){err.textContent=e.message||'Something went wrong. Please try again or ask a waiter.';b.disabled=false;b.textContent='Send order'}
+  }
+  let poll;
+  function openStatus(cur){
+    const draw=s=>{
+      const map={awaiting_payment:['wait','Checking your payment','Our staff are confirming your M-Pesa payment. This usually takes a minute.'],
+        paid:['ok','Paid! Your order is being prepared','We\'ll bring it to you shortly, '+esc(cur.table)+'.'],
+        served:['ok','Served. Enjoy!','Thank you for ordering at '+esc(CONFIG.BAR)+'.'],
+        rejected:['bad','We couldn\'t confirm the payment','Please check the M-Pesa code or speak to a waiter. Your order has not been charged by us.']};
+      const [cls,h,p]=map[s]||['bad','Order not found','Please speak to a waiter.'];
+      sheet(`<div class="status"><div class="ring ${cls}">${cls==='ok'?'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>':cls==='bad'?'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>':''}</div>
+       <h2 id="sheetTitle">${h}</h2><p class="mute">${p}</p>
+       <div class="slip"><div style="display:flex;justify-content:space-between"><b>Order #${esc(cur.number)}</b><span class="mute">${esc(cur.table)}</span></div>
+        ${cur.lines.map(l=>`<div class="line"><span>${l.qty} × ${esc(l.name)}</span></div>`).join('')}
+        <div class="total"><span>Paid</span><span class="price">${kes(cur.total)}</span></div><div class="small mute">M-Pesa code ${esc(cur.code)}</div></div>
+       ${s==='awaiting_payment'?'':`<button class="btn pri" id="sDone" style="width:100%">${s==='rejected'?'Try again':'Order something else'}</button>`}</div>`);
+      const d=$('sDone');if(d)d.onclick=()=>{store.set('kb-current',null);clearInterval(poll);close()};
+    };
+    const check=async()=>{let s;try{s=await api.orderStatus(cur.id,cur.token)}catch(e){return}draw(s);if(s!=='awaiting_payment'&&s!=='paid')clearInterval(poll)};
+    clearInterval(poll);draw('awaiting_payment');check();poll=setInterval(check,5000);
+  }
+  return{show};
+})();
+
+/* ---------------- staff, stock, QR ---------------- */
+const Staff=(()=>{
+  let started=false,seen=new Set(store.get('kb-seen',[])),audio,itemsCache=[],editing=null;
+  const nav=cur=>`<div class="logo"><b>${esc(CONFIG.BAR)}</b><small class="mute">&nbsp;staff</small></div>
+    <a href="#staff" ${cur==='vStaff'?'aria-current="page"':''}>Orders</a><a href="#stock" ${cur==='vStock'?'aria-current="page"':''}>Stock</a><a href="#qr" ${cur==='vQr'?'aria-current="page"':''}>QR codes</a><a href="#">Customer view</a>`;
+  async function show(v){
+    if(!window._kbSub){window._kbSub=1;api.onChange(()=>{const h=location.hash;if(h==='#staff')orders();if(h==='#stock')stock()})}
+    $('snav').innerHTML=nav(v);$('snav2').innerHTML=nav(v);$('snav3').innerHTML=nav(v);
+    const ok=await api.session();$('login').classList.toggle('hide',ok);$('staffBody').classList.toggle('hide',!ok||v!=='vStaff');
+    if(!ok){views.vStaff.classList.remove('hide');views[v]!==views.vStaff&&views[v].classList.add('hide');return}
+    if(v==='vStaff')orders();if(v==='vStock')stock();if(v==='vQr')qr();
+  }
+  setInterval(()=>{if(location.hash==='#staff')orders()},15000);
+
+  function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.22,.44].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.0001,audio.currentTime+t);g.gain.exponentialRampToValueAtTime(.4,audio.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+t+.18);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.2)})}catch(e){}}
+  $('startShift').onclick=()=>{started=true;beep();$('shiftbar').innerHTML='<p><b>Shift started.</b> New orders will ring. Ticket width: <select id="tw" style="width:auto;min-height:40px;display:inline-block"><option value="72mm">80 mm printer</option><option value="48mm">58 mm printer</option></select> <label style="display:inline-flex;gap:6px;align-items:center;margin-left:10px;color:var(--ink)"><input type="checkbox" id="autoP" style="width:20px;min-height:20px"> Print a ticket automatically when I confirm payment</label></p>';
+    $('tw').value=store.get('kb-tw','72mm');$('tw').onchange=e=>store.set('kb-tw',e.target.value);$('autoP').checked=store.get('kb-autop',false);$('autoP').onchange=e=>store.set('kb-autop',e.target.checked)};
+
+  function waText(o){return `*${CONFIG.BAR} – Order #${o.number}*\n${o.table_label}${o.customer_name?' – sitting '+o.customer_name:''}\n`+o.lines.map(l=>`${l.qty} × ${l.name} ${l.size||''}`).join('\n')+`\nTotal: ${kes(o.total)}\nM-Pesa: ${o.mpesa_code}\nStatus: ${o.status.replace('_',' ')}`}
+  function card(o,col){
+    const isNew=col==='A'&&!seen.has(o.id);
+    return `<div class="ord${isNew?' new':''}"><div class="hd"><b>${esc(o.table_label)}</b><span class="mute small">#${esc(o.number)} · ${time(o.created_at)}</span></div>
+     ${o.customer_name?`<div class="small mute">Sitting: ${esc(o.customer_name)}</div>`:''}
+     <ul>${o.lines.map(l=>`<li>${l.qty} × ${esc(l.name)} <span class="mute small">${esc(l.size||'')}</span></li>`).join('')}</ul>
+     <div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span class="price">${kes(o.total)}</span></div>
+     <div class="code"><span>M-Pesa code</span><strong>${esc(o.mpesa_code)}</strong></div>
+     <div class="acts">${col==='A'?`<button class="btn ok sm" data-a="pay" data-id="${o.id}">Payment received</button><button class="btn bad sm" data-a="rej" data-id="${o.id}">Not received</button>`:
+      col==='B'?`<button class="btn pri sm" data-a="srv" data-id="${o.id}">Served</button><button class="btn sm" data-a="prt" data-id="${o.id}">Print</button>`:`<button class="btn sm" data-a="prt" data-id="${o.id}">Reprint</button>`}
+      ${CONFIG.WHATSAPP?`<a class="btn sm" href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${encodeURIComponent(waText(o))}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></div>`;
+  }
+  let list=[];
+  async function orders(){
+    try{list=await api.orders()}catch(e){return}
+    const A=list.filter(o=>o.status==='awaiting_payment').sort((a,b)=>a.created_at<b.created_at?-1:1),B=list.filter(o=>o.status==='paid'),C=list.filter(o=>o.status==='served').reverse();
+    const fresh=A.filter(o=>!seen.has(o.id));if(fresh.length&&started)beep();
+    $('colA').innerHTML=A.map(o=>card(o,'A')).join('')||'<div class="empty">No orders waiting.</div>';
+    $('colB').innerHTML=B.map(o=>card(o,'B')).join('')||'<div class="empty">Nothing to prepare.</div>';
+    $('colC').innerHTML=C.map(o=>card(o,'C')).join('')||'<div class="empty">Nothing served yet today.</div>';
+    $('nA').textContent=A.length;$('nB').textContent=B.length;$('nC').textContent=C.length;
+    fresh.forEach(o=>seen.add(o.id));store.set('kb-seen',[...seen].slice(-300));
+    const paid=list.filter(o=>o.status==='paid'||o.status==='served');
+    $('kpis').innerHTML=[[kes(paid.reduce((s,o)=>s+o.total,0)),'Confirmed sales today'],[paid.length,'Paid orders'],[A.length,'Waiting for payment check'],[list.filter(o=>o.status==='rejected').length,'Payments not received']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  }
+  views.vStaff.addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-a]');if(!b)return;const o=list.find(x=>x.id===b.dataset.id);if(!o)return;
+    b.disabled=true;
+    try{
+      if(b.dataset.a==='pay'){await api.confirmPayment(o.id);if(store.get('kb-autop',false))print({...o,status:'paid'})}
+      if(b.dataset.a==='rej')await api.setStatus(o.id,'rejected');
+      if(b.dataset.a==='srv')await api.setStatus(o.id,'served');
+      if(b.dataset.a==='prt'){print(o);b.disabled=false;return}
+    }catch(err){b.disabled=false;b.textContent=err.message||'Error'}
+    orders();
+  });
+  function print(o){
+    $('ticket').innerHTML=`<div style="text-align:center;font-weight:700;font-size:16px">${esc(CONFIG.BAR)}</div><div style="text-align:center">Order #${esc(o.number)} · ${time(o.created_at)}</div><hr>
+     <div style="font-size:18px;font-weight:700">${esc(o.table_label)}</div>${o.customer_name?`<div>Sitting: ${esc(o.customer_name)}</div>`:''}<hr>
+     ${o.lines.map(l=>`<div style="display:flex;justify-content:space-between"><span>${l.qty} x ${esc(l.name)} ${esc(l.size||'')}</span><span>${l.price*l.qty}</span></div>`).join('')}<hr>
+     <div style="display:flex;justify-content:space-between;font-weight:700"><span>TOTAL KES</span><span>${o.total}</span></div><div>M-Pesa: ${esc(o.mpesa_code)}</div><div>Till ${esc(CONFIG.TILL)} · PAID</div><br>`;
+    document.documentElement.style.setProperty('--tw',store.get('kb-tw','72mm'));
+    document.body.classList.add('p-ticket');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('p-ticket'),500);
+  }
+
+  async function stock(){
+    itemsCache=await api.items();
+    const cats=[...new Set(itemsCache.map(i=>i.category))];$('catList').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+    $('stockRows').innerHTML=itemsCache.map(i=>`<tr><td><b>${esc(i.name)}</b> <span class="mute small">${esc(i.size)}</span></td><td class="mute">${esc(i.category)}</td><td class="n price">${kes(i.price)}</td>
+      <td class="n"><div class="qty"><button data-q="-1" data-id="${i.id}" aria-label="One less">−</button><b class="${i.qty===0?'zero':i.qty<=5?'low':''}">${i.qty}</b><button data-q="1" data-id="${i.id}" aria-label="One more">+</button></div></td>
+      <td class="n"><input type="checkbox" data-act="${i.id}" ${i.active?'checked':''} aria-label="Show on menu" style="width:22px;min-height:22px"></td>
+      <td class="n" style="white-space:nowrap"><button class="btn sm" data-ed="${i.id}">Edit</button> <button class="btn sm bad" data-del="${i.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="mute">No items yet. Add your first one above.</td></tr>';
+  }
+  $('stockRows').addEventListener('click',async e=>{
+    const q=e.target.closest('button[data-q]'),ed=e.target.closest('button[data-ed]'),del=e.target.closest('button[data-del]');
+    if(q){const it=itemsCache.find(i=>i.id===q.dataset.id);await api.saveItem({id:it.id,qty:Math.max(0,it.qty+ +q.dataset.q)});stock()}
+    if(ed){const it=itemsCache.find(i=>i.id===ed.dataset.ed);editing=it.id;$('fName').value=it.name;$('fCat').value=it.category;$('fSize').value=it.size;$('fPrice').value=it.price;$('fQty').value=it.qty;$('fSave').textContent='Save changes';$('fCancel').classList.remove('hide');$('fName').focus()}
+    if(del){const it=itemsCache.find(i=>i.id===del.dataset.del);if(del.dataset.sure){await api.deleteItem(it.id);stock()}else{del.dataset.sure=1;del.textContent='Tap again to delete'}}
+  });
+  $('stockRows').addEventListener('change',async e=>{const c=e.target.closest('input[data-act]');if(c){await api.saveItem({id:c.dataset.act,active:c.checked});stock()}});
+  const resetForm=()=>{editing=null;$('itemForm').reset();$('fSave').textContent='Add item';$('fCancel').classList.add('hide');$('fErr').textContent=''};
+  $('fCancel').onclick=resetForm;
+  $('itemForm').addEventListener('submit',async e=>{e.preventDefault();
+    const it={name:$('fName').value.trim(),category:$('fCat').value.trim(),size:$('fSize').value.trim(),price:parseInt($('fPrice').value,10),qty:parseInt($('fQty').value,10)};
+    if(!it.name||!it.category||!(it.price>=0)||!(it.qty>=0)){$('fErr').textContent='Fill in name, category, price and stock.';return}
+    try{await api.saveItem(editing?{...it,id:editing}:it);resetForm();stock()}catch(err){$('fErr').textContent=err.message}
+  });
+
+  function qr(){
+    const base=$('qBase').value||store.get('kb-base',CONFIG.BASE_URL);$('qBase').value=base;
+    $('qrs').innerHTML=`<div class="qr big"><h3>${esc(CONFIG.BAR)}</h3><p>Scan to order &amp; pay with M&#8209;Pesa</p><div class="box" id="qr0"></div><span class="t">Till ${esc(CONFIG.TILL)}</span><small>${esc(base.replace(/^https?:\/\//,''))}</small></div>`;
+    if(window.qrcode){const q=qrcode(0,'M');q.addData(base);q.make();$('qr0').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}
+  }
+  $('qBase').addEventListener('change',e=>{store.set('kb-base',e.target.value.trim());qr()});
+  $('qPrint').onclick=()=>{document.body.classList.add('p-qr');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('p-qr'),500)};
+
+  $('lGo').onclick=async()=>{$('lErr').textContent='';try{await api.signIn($('lEmail').value.trim(),$('lPass').value);route()}catch(e){$('lErr').textContent=e.message||'Sign-in failed'}};
+  return{show};
+})();
+
+/* ---------------- Supabase (live mode) ---------------- */
+async function boot(){
+  if(!DEMO){
+    await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+    const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);const subs=[];
+    const ok=({data,error})=>{if(error)throw new Error(error.message);return data};
+    sb.channel('kb').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>subs.forEach(f=>f())).on('postgres_changes',{event:'*',schema:'public',table:'items'},()=>subs.forEach(f=>f())).subscribe();
+    api={
+      items:async()=>ok(await sb.from('items').select('*').order('category').order('sort').order('name')),
+      saveItem:async it=>{if(it.id){const{id,...rest}=it;ok(await sb.from('items').update(rest).eq('id',id))}else ok(await sb.from('items').insert(it))},
+      deleteItem:async id=>ok(await sb.from('items').delete().eq('id',id)),
+      placeOrder:async(t,n,l,c)=>{const d=ok(await sb.rpc('place_order',{p_table:t,p_name:n,p_lines:l,p_code:c}));return d[0]},
+      orderStatus:async(id,token)=>ok(await sb.rpc('order_status',{p_id:id,p_token:token})),
+      orders:async()=>ok(await sb.from('orders').select('*').gte('created_at',new Date(todayStart()).toISOString()).order('created_at')),
+      confirmPayment:async id=>ok(await sb.rpc('confirm_payment',{p_id:id})),
+      setStatus:async(id,s)=>ok(await sb.from('orders').update({status:s,updated_at:new Date().toISOString()}).eq('id',id)),
+      onChange:f=>subs.push(f),
+      session:async()=>!!(await sb.auth.getSession()).data.session,
+      signIn:async(e,p)=>ok(await sb.auth.signInWithPassword({email:e,password:p})),
+      signOut:async()=>sb.auth.signOut()
+    };
+  }
+  addEventListener('hashchange',route);route();
+}
+boot().catch(()=>{document.body.insertAdjacentHTML('afterbegin','<p class="demo">Could not connect. Check your internet and refresh.</p>')});
+}
+</script>
+</body>
+</html>
