@@ -207,8 +207,8 @@ const CONFIG = {
   TILL: '1109033',
   BASE_URL: 'https://afridon.co.ke/kanugu/',
   WHATSAPP: '',            // bar's WhatsApp number for order messages, e.g. '254712345678'
-  SUPABASE_URL: '',        // from Supabase: Project Settings -> API
-  SUPABASE_ANON_KEY: ''    // the "anon public" key (safe to put here)
+  SUPABASE_URL: 'https://hquynajzyyicwgenerzz.supabase.co',
+  SUPABASE_ANON_KEY: ''    // the PUBLISHABLE key (sb_publishable_...). NEVER the secret key.
 };
 </script>
 <script src="lib/qrcode.js"></script>
@@ -221,7 +221,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const uid=()=>([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const todayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 const time=t=>new Date(t).toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'});
-const DEMO=!CONFIG.SUPABASE_URL;
+const DEMO=!(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY);
 $('barName').textContent=CONFIG.BAR;
 
 /* ---------------- data layer ---------------- */
@@ -460,7 +460,7 @@ const Staff=(()=>{
 /* ---------------- Supabase (live mode) ---------------- */
 async function boot(){
   if(!DEMO){
-    await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+    await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
     const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);const subs=[];
     const ok=({data,error})=>{if(error)throw new Error(error.message);return data};
     sb.channel('kb').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>subs.forEach(f=>f())).on('postgres_changes',{event:'*',schema:'public',table:'items'},()=>subs.forEach(f=>f())).subscribe();
